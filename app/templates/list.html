@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ ent.title }}{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>{{ ent.title }}</h1>
+  <a class="btn" href="{{ url_for('admin_new', key=key) }}">Add {{ ent.single }}</a>
+</div>
+<div class="tablewrap">
+<table>
+  <thead><tr>{% for c in cols %}<th>{{ c|replace('_',' ')|capitalize }}</th>{% endfor %}<th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      {% for c in cols %}<td>{{ r[c] if r[c] is not none else '' }}</td>{% endfor %}
+      <td class="actions">
+        <a class="btn small ghost" href="{{ url_for('admin_edit', key=key, item_id=r.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('admin_delete', key=key, item_id=r.id) }}"
+              onsubmit="return confirm('Delete this {{ ent.single }}?');">
+          <button class="btn small danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="{{ cols|length + 1 }}" class="muted">No records yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

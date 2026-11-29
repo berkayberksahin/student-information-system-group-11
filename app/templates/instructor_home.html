@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ me.title }} {{ me.first_name }} {{ me.last_name }}</h1>
+<p class="muted">{{ me.department }} · {{ me.email }}</p>
+<h2>My sections</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Semester</th><th>Course</th><th>Sec.</th><th>Day</th><th>Start</th><th>Room</th><th>Students</th><th></th></tr></thead>
+  <tbody>
+  {% for s in sections %}
+    <tr><td>{{ s.semester }}</td><td>{{ s.course_code }} {{ s.title }}</td><td>{{ s.section_no }}</td>
+        <td>{{ s.day_of_week }}</td><td>{{ s.start_time }}</td><td>{{ s.classroom }}</td><td>{{ s.students }}</td>
+        <td class="actions"><a class="btn small" href="{{ url_for('instructor_section', section_id=s.section_id) }}">Grades</a></td></tr>
+  {% else %}<tr><td colspan="8" class="muted">No sections assigned.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

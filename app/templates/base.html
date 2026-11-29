@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Information System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">Student Information System</a>
+  {% if session.user_id %}
+  <nav>
+    {% if session.role == 'admin' %}
+      <a href="{{ url_for('admin_home') }}">Dashboard</a>
+      {% for k in ['students','instructors','courses','sections','enrollments','departments','classrooms','semesters'] %}
+        <a href="{{ url_for('admin_list', key=k) }}">{{ k|capitalize }}</a>
+      {% endfor %}
+      <a href="{{ url_for('admin_reports') }}">Reports</a>
+    {% elif session.role == 'instructor' %}
+      <a href="{{ url_for('instructor_home') }}">My sections</a>
+    {% else %}
+      <a href="{{ url_for('student_home') }}">My record</a>
+      <a href="{{ url_for('student_register') }}">Course registration</a>
+    {% endif %}
+  </nav>
+  <form class="logout" method="post" action="{{ url_for('logout') }}">
+    <span class="who">{{ session.username }} ({{ session.role }})</span>
+    <button class="btn small ghost">Log out</button>
+  </form>
+  {% endif %}
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

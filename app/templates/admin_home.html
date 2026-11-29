@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Administration</h1>
+<div class="stats">
+  <a href="{{ url_for('admin_list', key='students') }}"><b>{{ counts.students }}</b> students</a>
+  <a href="{{ url_for('admin_list', key='instructors') }}"><b>{{ counts.instructors }}</b> instructors</a>
+  <a href="{{ url_for('admin_list', key='courses') }}"><b>{{ counts.courses }}</b> courses</a>
+  <a href="{{ url_for('admin_list', key='sections') }}"><b>{{ counts.sections }}</b> sections</a>
+  <a href="{{ url_for('admin_list', key='enrollments') }}"><b>{{ counts.enrollments }}</b> enrollments</a>
+</div>
+<p class="muted">Use the menu above to add, edit or delete records. The Reports page runs the three analytical queries of the project.</p>
+{% endblock %}

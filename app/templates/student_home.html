@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ me.first_name }} {{ me.last_name }}</h1>
+<div class="grid2">
+  <section class="card">
+    <h2>Profile</h2>
+    <dl>
+      <dt>Student number</dt><dd>{{ me.student_number }}</dd>
+      <dt>Department</dt><dd>{{ me.department }}</dd>
+      <dt>Enrollment year</dt><dd>{{ me.enrollment_year }}</dd>
+      <dt>Advisor</dt><dd>{{ me.advisor or '-' }}</dd>
+      <dt>GPA (credit weighted)</dt><dd><b>{{ gpa if gpa is not none else '-' }}</b></dd>
+    </dl>
+    <form method="post" action="{{ url_for('student_profile') }}">
+      <label>E-mail <input type="email" name="email" value="{{ me.email }}" required></label>
+      <button class="btn small">Update e-mail</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>My courses</h2>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Semester</th><th>Course</th><th>Cr.</th><th>Instructor</th><th>Grade</th></tr></thead>
+      <tbody>
+      {% for c in courses %}
+        <tr><td>{{ c.semester }}</td><td>{{ c.course_code }} {{ c.title }}</td><td>{{ c.credits }}</td>
+            <td>{{ c.instructor }}</td><td>{{ c.grade_letter or '-' }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">No courses yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
